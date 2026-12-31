@@ -33,11 +33,17 @@ ob_start();
                 <div class="col-md-3">
                     <label for="customer_num" class="form-label">Customer ID <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="customer_num" id="customer_num" type="text" class="form-control" placeholder="Enter Customer ID" value="<?= htmlspecialchars($acustomer['fld_customer_num'] ?? '') ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter the customer ID.
+                    </div>
                 </div>
 
                 <div class="col-md-3">
                     <label for="customer_name" class="form-label">Name <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="customer_name" id="customer_name" type="text" class="form-control" placeholder="Enter Customer Name" value="<?= htmlspecialchars($acustomer['fld_customer_name'] ?? '') ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter the customer name.
+                    </div>
                 </div>
 
                 <div class="col-md-3">
@@ -47,16 +53,25 @@ ob_start();
                         <option value="Male" <?= (($acustomer['fld_customer_gender'] ?? '') == 'Male') ? 'selected' : '' ?>>Male</option>
                         <option value="Female" <?= (($acustomer['fld_customer_gender'] ?? '') == 'Female') ? 'selected' : '' ?>>Female</option>
                     </select>
+                    <div class="invalid-feedback">
+                        Please select a gender.
+                    </div>
                 </div>
 
                 <div class="col-md-3">
                     <label for="customer_phone" class="form-label">Phone Number <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="customer_phone" id="customer_phone" type="text" class="form-control" placeholder="Enter Phone Number" value="<?= htmlspecialchars($acustomer['fld_customer_phone'] ?? '') ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter the phone number.
+                    </div>
                 </div>
 
                 <div class="col-md-3">
                     <label for="customer_register_date" class="form-label">Register Date <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="customer_register_date" id="customer_register_date" type="date" class="form-control" value="<?= htmlspecialchars($registerDate) ?>" required>
+                    <div class="invalid-feedback">
+                        Please select a register date.
+                    </div>
                 </div>
             </div>
             
@@ -127,6 +142,35 @@ ob_start();
         </div>
     </div>
 </div>
+
+<!-- PT3: Bootstrap Toast Container -->
+<?php if (!empty($flash)): ?>
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="customerToast" class="toast align-items-center text-bg-<?= htmlspecialchars($flash['context']) ?> border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                <?= htmlspecialchars($flash['message']) ?>
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<?php endif; ?>
+
+<!-- PT3: JavaScript to show Toast on page load -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const toastEl = document.getElementById('customerToast');
+    if (toastEl) {
+        const toast = new bootstrap.Toast(toastEl, {
+            autohide: true,
+            delay: 4000
+        });
+        toast.show();
+    }
+});
+</script>
 
 <?php
 $content = ob_get_clean();

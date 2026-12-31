@@ -31,21 +31,33 @@ ob_start();
                 <div class="col-md-3">
                     <label for="staff_num" class="form-label">Staff ID <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="staff_num" id="staff_num" type="text" class="form-control" placeholder="Enter Staff ID" value="<?= isset($astaff) ? htmlspecialchars($astaff['fld_staff_num']) : '' ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter the staff ID.
+                    </div>
                 </div>
 
                 <div class="col-md-3">
                     <label for="staff_name" class="form-label">Name <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="staff_name" id="staff_name" type="text" class="form-control" placeholder="Enter Staff Name" value="<?= isset($astaff) ? htmlspecialchars($astaff['fld_staff_name']) : '' ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter the staff name.
+                    </div>
                 </div>
 
                 <div class="col-md-3">
                     <label for="staff_phone" class="form-label">Phone Number <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="staff_phone" id="staff_phone" type="text" class="form-control" placeholder="Enter Phone Number" value="<?= isset($astaff) ? htmlspecialchars($astaff['fld_staff_phone']) : '' ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter the phone number.
+                    </div>
                 </div>
 
                 <div class="col-md-3">
                     <label for="staff_email" class="form-label">Email Address <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="staff_email" id="staff_email" type="email" class="form-control" placeholder="Enter Email Address" value="<?= isset($astaff) ? htmlspecialchars($astaff['fld_staff_email']) : '' ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter a valid email address.
+                    </div>
                 </div>
             </div>
 
@@ -117,6 +129,35 @@ ob_start();
         </div>
     </div>
 </div>
+
+<!-- PT3: Bootstrap Toast Container -->
+<?php if (!empty($flash)): ?>
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="staffToast" class="toast align-items-center text-bg-<?= htmlspecialchars($flash['context']) ?> border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                <?= htmlspecialchars($flash['message']) ?>
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<?php endif; ?>
+
+<!-- PT3: JavaScript to show Toast on page load -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const toastEl = document.getElementById('staffToast');
+    if (toastEl) {
+        const toast = new bootstrap.Toast(toastEl, {
+            autohide: true,
+            delay: 4000
+        });
+        toast.show();
+    }
+});
+</script>
 
 <?php
 $content = ob_get_clean();

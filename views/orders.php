@@ -33,6 +33,9 @@ ob_start();
                 <div class="col-md-4">
                     <label for="order_date" class="form-label">Order Date <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="order_date" id="order_date" type="date" class="form-control" value="<?= htmlspecialchars($orderDate) ?>" required>
+                    <div class="invalid-feedback">
+                        Please select an order date.
+                    </div>
                 </div>
 
                 <div class="col-md-4">
@@ -43,6 +46,9 @@ ob_start();
                             <option value="<?= htmlspecialchars($staff['fld_staff_num']) ?>" <?= (($aorder['fld_staff_num'] ?? '') == $staff['fld_staff_num']) ? 'selected' : '' ?>><?= htmlspecialchars($staff['fld_staff_num'] . ' - ' . $staff['fld_staff_name']) ?></option>
                         <?php endforeach; ?>
                     </select>
+                    <div class="invalid-feedback">
+                        Please select a staff member.
+                    </div>
                 </div>
 
                 <div class="col-md-4">
@@ -53,6 +59,9 @@ ob_start();
                             <option value="<?= htmlspecialchars($customer['fld_customer_num']) ?>" <?= (($aorder['fld_customer_num'] ?? '') == $customer['fld_customer_num']) ? 'selected' : '' ?>><?= htmlspecialchars($customer['fld_customer_num'] . ' - ' . $customer['fld_customer_name']) ?></option>
                         <?php endforeach; ?>
                     </select>
+                    <div class="invalid-feedback">
+                        Please select a customer.
+                    </div>
                 </div>
             </div>
             
@@ -109,7 +118,7 @@ ob_start();
                                 <td><?= htmlspecialchars($order['fld_customer_name'] ?? $order['fld_customer_num']) ?></td>
                                 <td>
                                     <a href="<?= BASE_URL ?>orderdetailcontroller/index/<?= htmlspecialchars($order['fld_order_num']) ?>" class="btn btn-sm btn-info text-white" title="Order details"><i class="bi bi-list"></i></a>
-                                   <a href="<?= BASE_URL ?>ordercontroller/invoice/<?= htmlspecialchars($order['fld_order_num']) ?>" class="btn btn-sm btn-success" title="View invoice"><i class="bi bi-receipt"></i></a>
+                                    <a href="<?= BASE_URL ?>ordercontroller/invoice/<?= htmlspecialchars($order['fld_order_num']) ?>" class="btn btn-sm btn-success" title="View invoice"><i class="bi bi-receipt"></i></a>
                                     <a href="<?= BASE_URL ?>ordercontroller/edit/<?= htmlspecialchars($order['fld_order_num']) ?>" class="btn btn-sm btn-warning" title="Edit order"><i class="bi bi-pencil"></i></a>
                                     <a href="<?= BASE_URL ?>ordercontroller/delete/<?= htmlspecialchars($order['fld_order_num']) ?>" class="btn btn-sm btn-danger" title="Delete order" onclick="return confirm('Are you sure to delete this order?');"><i class="bi bi-trash"></i></a>
                                 </td>
@@ -123,6 +132,35 @@ ob_start();
         </div>
     </div>
 </div>
+
+<!-- PT3: Bootstrap Toast Container -->
+<?php if (!empty($flash)): ?>
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="orderToast" class="toast align-items-center text-bg-<?= htmlspecialchars($flash['context']) ?> border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                <?= htmlspecialchars($flash['message']) ?>
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<?php endif; ?>
+
+<!-- PT3: JavaScript to show Toast on page load -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const toastEl = document.getElementById('orderToast');
+    if (toastEl) {
+        const toast = new bootstrap.Toast(toastEl, {
+            autohide: true,
+            delay: 4000
+        });
+        toast.show();
+    }
+});
+</script>
 
 <?php
 $content = ob_get_clean();
