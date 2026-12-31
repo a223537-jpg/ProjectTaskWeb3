@@ -131,7 +131,7 @@ ob_start();
             
             <hr class="mt-4 mb-3">
             
-            <!-- Hidden original ID for Update mode -->
+          
             <?php if (isset($aproduct)): ?>
                 <input type="hidden" name="original_product_num" value="<?= htmlspecialchars($aproduct['fld_product_num']) ?>">
             <?php endif; ?>
@@ -190,7 +190,7 @@ ob_start();
                                       <i class="bi bi-pencil"></i>
                                   </a>
                                   
-                                  <!-- PT3: Updated Image Button to trigger Modal -->
+                                  
                                   <button type="button" class="btn btn-sm btn-info text-white"
                                       data-bs-toggle="modal"
                                       data-bs-target="#imageModal"
@@ -216,7 +216,7 @@ ob_start();
     </div>
 </div>
 
-<!-- PT3 Section 5.2: Bootstrap Modal for Product Image -->
+
 <div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content">
@@ -235,7 +235,7 @@ ob_start();
     </div>
 </div>
 
-<!-- PT3 Section 6.3: Bootstrap Toast Container -->
+
 <?php if (!empty($flash)): ?>
 <div class="toast-container position-fixed bottom-0 end-0 p-3">
     <div id="productToast" class="toast align-items-center text-bg-<?= htmlspecialchars($flash['context']) ?> border-0" role="alert" aria-live="assertive" aria-atomic="true">
@@ -250,7 +250,6 @@ ob_start();
 </div>
 <?php endif; ?>
 
-<!-- PT3 Section 5.3: JavaScript to populate Modal -->
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const imageModal = document.getElementById('imageModal');
@@ -280,7 +279,7 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
-<!-- PT3 Section 6.4: JavaScript to show Toast on page load -->
+
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const toastEl = document.getElementById('productToast');
