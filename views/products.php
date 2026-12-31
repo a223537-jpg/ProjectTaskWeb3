@@ -34,18 +34,27 @@ ob_start();
                 <div class="col-md-3">
                     <label for="pid" class="form-label">Product ID <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="product_num" id="pid" type="text" class="form-control" placeholder="Enter Product ID" value="<?= isset($aproduct) ? htmlspecialchars($aproduct['fld_product_num']) : '' ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter the product ID.
+                    </div>
                 </div>
 
                 <!-- 2. Name Input -->
                 <div class="col-md-3">
                     <label for="name" class="form-label">Name <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="product_name" id="name" type="text" class="form-control" placeholder="Enter Soap Name" value="<?= isset($aproduct) ? htmlspecialchars($aproduct['fld_product_name']) : '' ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter the product name.
+                    </div>
                 </div>
 
                 <!-- 3. Price Input -->
                 <div class="col-md-3">
                     <label for="price" class="form-label">Price <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="product_price" id="price" type="number" class="form-control" placeholder="Enter Price" value="<?= isset($aproduct) ? htmlspecialchars($aproduct['fld_product_price']) : '' ?>" required min="0" step="0.01">
+                    <div class="invalid-feedback">
+                        Please enter a valid price (0 or more).
+                    </div>
                 </div>
 
                 <!-- 4. Brand Select -->
@@ -61,6 +70,9 @@ ob_start();
                             <option value="<?= htmlspecialchars($brand) ?>" <?= $selectedBrand === $brand ? 'selected' : '' ?>><?= htmlspecialchars($brand) ?></option>
                         <?php endforeach; ?>
                     </select>
+                    <div class="invalid-feedback">
+                        Please select a brand.
+                    </div>
                 </div>
 
                 <!-- 5. Soap Type Select -->
@@ -77,6 +89,9 @@ ob_start();
                             <option value="<?= htmlspecialchars($type) ?>" <?= $selectedType === $type ? 'selected' : '' ?>><?= htmlspecialchars($type) ?></option>
                         <?php endforeach; ?>
                     </select>
+                    <div class="invalid-feedback">
+                        Please select a soap type.
+                    </div>
                 </div>
 
                 <!-- 6. Skin Type Select -->
@@ -93,15 +108,21 @@ ob_start();
                             <option value="<?= htmlspecialchars($skin) ?>" <?= $selectedSkin === $skin ? 'selected' : '' ?>><?= htmlspecialchars($skin) ?></option>
                         <?php endforeach; ?>
                     </select>
+                    <div class="invalid-feedback">
+                        Please select a skin type.
+                    </div>
                 </div>
                 
                 <!-- 7. Quantity Input -->
                 <div class="col-md-3">
                     <label for="quantity" class="form-label">Quantity <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="product_quantity" id="quantity" type="number" class="form-control" placeholder="Enter Quantity" value="<?= isset($aproduct) ? htmlspecialchars($aproduct['fld_product_quantity']) : '' ?>" required min="0">
+                    <div class="invalid-feedback">
+                        Please enter a quantity (0 or more).
+                    </div>
                 </div>
 
-                <!-- 8. Image Input -->
+                <!-- 8. Image Input (Optional - no invalid-feedback needed) -->
                 <div class="col-md-3">
                     <label for="product_image" class="form-label">Image</label>
                     <input name="product_image" id="product_image" type="text" class="form-control" placeholder="Enter image filename" value="<?= isset($aproduct) ? htmlspecialchars($aproduct['fld_product_image'] ?? '') : '' ?>">
@@ -168,12 +189,19 @@ ob_start();
                                   <a href="<?= BASE_URL ?>productcontroller/edit/<?php echo htmlspecialchars($product['fld_product_num']); ?>" class="btn btn-sm btn-warning">
                                       <i class="bi bi-pencil"></i>
                                   </a>
-                                    <a href="<?= BASE_URL ?>images/<?= htmlspecialchars($product['fld_product_image'] ?? '') ?>" target="_blank" class="btn btn-sm btn-info text-white">
-                        <i class="bi bi-image"></i>
-                    </a>
+                                  
+                                  <!-- PT3: Updated Image Button to trigger Modal -->
+                                  <button type="button" class="btn btn-sm btn-info text-white"
+                                      data-bs-toggle="modal"
+                                      data-bs-target="#imageModal"
+                                      data-image="<?= htmlspecialchars($product['fld_product_image'] ?? '') ?>"
+                                      data-product="<?= htmlspecialchars($product['fld_product_num']) ?> - <?= htmlspecialchars($product['fld_product_name']) ?>">
+                                      <i class="bi bi-image"></i>
+                                  </button>
+
                                   <a href="<?= BASE_URL ?>productcontroller/delete/<?= htmlspecialchars($product['fld_product_num']) ?>" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure to delete?');">
-                                    <i class="bi bi-trash"></i>
-                                </a>
+                                      <i class="bi bi-trash"></i>
+                                  </a>
                               </td>
                           </tr>
                       <?php endforeach; ?>
@@ -187,6 +215,84 @@ ob_start();
         </div>
     </div>
 </div>
+
+<!-- PT3 Section 5.2: Bootstrap Modal for Product Image -->
+<div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="imageModalLabel">Product Image</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img id="modalImage" src="" alt="Product image" class="img-fluid rounded">
+                <p id="modalNoImage" class="text-muted d-none mt-3">No image available for this product.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PT3 Section 6.3: Bootstrap Toast Container -->
+<?php if (!empty($flash)): ?>
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="productToast" class="toast align-items-center text-bg-<?= htmlspecialchars($flash['context']) ?> border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                <?= htmlspecialchars($flash['message']) ?>
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<?php endif; ?>
+
+<!-- PT3 Section 5.3: JavaScript to populate Modal -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const imageModal = document.getElementById('imageModal');
+    if (!imageModal) return;
+
+    imageModal.addEventListener('show.bs.modal', function (event) {
+        const button = event.relatedTarget;
+        const imageFile = button.getAttribute('data-image');
+        const productLabel = button.getAttribute('data-product');
+
+        const modalImage = document.getElementById('modalImage');
+        const modalNoImage = document.getElementById('modalNoImage');
+        const modalTitle = document.getElementById('imageModalLabel');
+
+        modalTitle.textContent = productLabel || 'Product Image';
+
+        if (imageFile && imageFile.trim() !== '') {
+            modalImage.src = '<?= BASE_URL ?>images/' + imageFile;
+            modalImage.classList.remove('d-none');
+            modalNoImage.classList.add('d-none');
+        } else {
+            modalImage.src = '';
+            modalImage.classList.add('d-none');
+            modalNoImage.classList.remove('d-none');
+        }
+    });
+});
+</script>
+
+<!-- PT3 Section 6.4: JavaScript to show Toast on page load -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const toastEl = document.getElementById('productToast');
+    if (toastEl) {
+        const toast = new bootstrap.Toast(toastEl, {
+            autohide: true,
+            delay: 4000
+        });
+        toast.show();
+    }
+});
+</script>
 
 <?php
 $content = ob_get_clean();
